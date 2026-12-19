@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>نُقطة — دير المهمة، جمع النقاط، خوذ جواهر</title>
+<meta name="description" content="نُقطة: منصة مهام ونقاط. سجل بغوغل، كمل المهام، جمع النقاط، وحولهم جواهر فري فاير.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23FF7A18'/%3E%3Ctext x='50' y='68' font-size='56' text-anchor='middle' fill='white' font-family='sans-serif'%3E%D9%86%3C/text%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--bg:#0A0F1C;--card:#131A2B;--card2:#1A2337;--line:#243049;--txt:#EEF2FA;--mut:#93A0B8;--gold:#FFB020;--orange:#FF7A18;--green:#2BD68A;--red:#FF5A5F;--r:18px}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--txt);font-family:'Tajawal',system-ui,-apple-system,'Segoe UI',sans-serif}
+body{min-height:100dvh;padding-bottom:86px;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:520px;margin:0 auto;padding:0 16px}
+header.top{position:sticky;top:0;z-index:30;background:rgba(10,15,28,.86);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.top-in{display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:20px;letter-spacing:-.2px}
+.logo .dot{width:30px;height:30px;border-radius:10px;background:linear-gradient(135deg,var(--orange),var(--gold));display:grid;place-items:center;font-size:16px;color:#101521;font-weight:800}
+.pill{display:flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--line);padding:7px 12px;border-radius:999px;font-weight:700;font-size:14px}
+.pill b{color:var(--gold)}
+h1{font-size:26px;line-height:1.35;margin:22px 0 10px;font-weight:800}
+h2{font-size:19px;margin:26px 0 12px;font-weight:700}
+p.lead{color:var(--mut);font-size:15px;line-height:1.8;margin:0 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.btn{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;border:0;border-radius:14px;padding:15px;font-family:inherit;font-size:16px;font-weight:700;cursor:pointer;transition:transform .08s ease,opacity .2s}
+.btn:active{transform:scale(.985)}
+.btn-primary{background:linear-gradient(135deg,var(--orange),var(--gold));color:#101521}
+.btn-ghost{background:var(--card2);color:var(--txt);border:1px solid var(--line)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn-google{background:#fff;color:#1f1f1f}
+.btn-google svg{width:20px;height:20px}
+.hero{margin-top:18px}
+.hero .badge{display:inline-flex;align-items:center;gap:6px;background:rgba(255,176,32,.12);color:var(--gold);border:1px solid rgba(255,176,32,.3);padding:6px 12px;border-radius:999px;font-size:13px;font-weight:700}
+.steps{display:grid;gap:10px;margin:18px 0}
+.step{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px}
+.step .n{flex:0 0 26px;height:26px;border-radius:9px;background:var(--card2);color:var(--gold);display:grid;place-items:center;font-weight:800;font-size:14px}
+.step b{display:block;font-size:15px;margin-bottom:2px}
+.step span{color:var(--mut);font-size:13.5px;line-height:1.6}
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.stat{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:13px}
+.stat .k{color:var(--mut);font-size:12.5px}
+.stat .v{font-size:20px;font-weight:800;margin-top:4px}
+.progress{height:9px;background:var(--card2);border-radius:99px;overflow:hidden;margin:12px 0 6px}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--orange),var(--gold));border-radius:99px;transition:width .4s}
+.task{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px}
+.task .tt{flex:1;min-width:0}
+.task .tt b{display:block;font-size:15px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.task .tt span{color:var(--mut);font-size:13px}
+.task .pts{color:var(--gold);font-weight:800;font-size:14px;white-space:nowrap}
+.task.done{opacity:.55}
+.task .go{background:var(--card2);border:1px solid var(--line);color:var(--txt);border-radius:11px;padding:9px 14px;font-family:inherit;font-weight:700;font-size:14px;cursor:pointer}
+.task .go:disabled{opacity:.5}
+nav.tabs{position:fixed;bottom:0;left:0;right:0;z-index:40;background:rgba(15,21,35,.96);backdrop-filter:blur(16px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.tabs-in{max-width:520px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr)}
+.tab{display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 0 9px;color:var(--mut);font-size:11.5px;font-weight:600;cursor:pointer;border:0;background:none;font-family:inherit}
+.tab.on{color:var(--gold)}
+.tab svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+label.f{display:block;font-size:13px;color:var(--mut);margin:12px 0 6px;font-weight:600}
+input.i,select.i,textarea.i{width:100%;background:var(--card2);border:1px solid var(--line);color:var(--txt);border-radius:12px;padding:13px;font-family:inherit;font-size:15px;outline:none}
+input.i:focus,textarea.i:focus{border-color:var(--gold)}
+.pk{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--card2);border:1px solid var(--line);border-radius:13px;padding:13px;margin-bottom:9px;cursor:pointer}
+.pk.sel{border-color:var(--gold);background:rgba(255,176,32,.08)}
+.pk .d{font-weight:800;font-size:15px}
+.pk .p{color:var(--gold);font-weight:700;font-size:14px}
+.sheet{position:fixed;inset:0;z-index:60;display:none;align-items:flex-end;background:rgba(4,7,14,.7);backdrop-filter:blur(4px)}
+.sheet.on{display:flex}
+.sheet-in{width:100%;max-width:520px;margin:0 auto;background:var(--bg);border:1px solid var(--line);border-radius:22px 22px 0 0;padding:20px 16px calc(20px + env(safe-area-inset-bottom));max-height:92dvh;overflow-y:auto}
+.sheet-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.sheet-head b{font-size:17px}
+.x{background:var(--card2);border:1px solid var(--line);color:var(--txt);width:34px;height:34px;border-radius:11px;font-size:17px;cursor:pointer;font-family:inherit}
+.timer{position:sticky;top:0;background:var(--bg);padding:8px 0;font-size:13px;color:var(--mut);display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);margin-bottom:12px}
+.q{margin:16px 0}
+.q b{display:block;font-size:15px;margin-bottom:9px;line-height:1.6}
+.opt{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:8px;cursor:pointer;font-size:14.5px}
+.opt.sel{border-color:var(--gold);background:rgba(255,176,32,.1)}
+.opt i{width:20px;height:20px;border-radius:50%;border:2px solid var(--line);flex:0 0 20px}
+.opt.sel i{border-color:var(--gold);background:radial-gradient(circle,var(--gold) 45%,transparent 46%)}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:96px;z-index:80;background:var(--card2);border:1px solid var(--line);padding:12px 18px;border-radius:12px;font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;max-width:90vw;text-align:center}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(-6px)}
+.toast.ok{border-color:rgba(43,214,138,.5)}
+.toast.err{border-color:rgba(255,90,95,.5)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.row .l{font-size:14px}.row .r{font-size:13.5px;color:var(--mut)}
+.tag{font-size:11.5px;padding:4px 9px;border-radius:99px;font-weight:700}
+.tag.p{background:rgba(255,176,32,.14);color:var(--gold)}
+.tag.s{background:rgba(43,214,138,.14);color:var(--green)}
+.tag.r{background:rgba(255,90,95,.14);color:var(--red)}
+.mut{color:var(--mut);font-size:13.5px;line-height:1.8}
+.hidden{display:none!important}
+.skel{height:72px;border-radius:14px;background:linear-gradient(90deg,var(--card) 25%,var(--card2) 37%,var(--card) 63%);background-size:400% 100%;animation:sh 1.3s infinite}
+@keyframes sh{0%{background-position:100% 50%}100%{background-position:0 50%}}
+.foot{margin:26px 0 10px;text-align:center;color:#5D6A82;font-size:12px;line-height:1.9}
+.foot a{color:var(--mut);text-decoration:underline}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap top-in">
+  <div class="logo"><span class="dot">ن</span> نُقطة</div>
+  <div class="pill" id="ptsPill"><span>النقاط</span> <b id="ptsVal">0</b></div>
+</div></header>
+
+<main class="wrap" id="app">
+  <div id="boot"><div class="skel" style="margin-top:20px"></div><div class="skel" style="margin-top:10px"></div></div>
+</main>
+
+<nav class="tabs hidden" id="tabs"><div class="tabs-in">
+  <button class="tab on" data-t="home"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.8V21h14V9.8"/></svg>الرئيسية</button>
+  <button class="tab" data-t="tasks"><svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><path d="m3 6 1.6 1.6L7 5"/><path d="m3 12 1.6 1.6L7 11"/><path d="m3 18 1.6 1.6L7 17"/></svg>المهام</button>
+  <button class="tab" data-t="redeem"><svg viewBox="0 0 24 24"><path d="M12 3v18"/><path d="M17 7.5c0-1.9-2.2-3-5-3s-5 1.1-5 3 2.2 2.8 5 3.2 5 1.3 5 3.3-2.2 3-5 3-5-1.1-5-3"/></svg>السحب</button>
+  <button class="tab" data-t="me"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>حسابي</button>
+</div></nav>
+
+<div class="toast" id="toast"></div>
+<div class="sheet" id="sheet"><div class="sheet-in" id="sheetIn"></div></div>
+
+<script type="module">
+const API = '';
+let S = { cfg:null, user:null, isAdmin:false, settings:null, tab:'home', tasks:null };
+const $ = (s,r=document)=>r.querySelector(s);
+const el = (h)=>{const d=document.createElement('div');d.innerHTML=h.trim();return d.firstElementChild;};
+const esc = (s)=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function toast(msg,kind=''){const t=$('#toast');t.textContent=msg;t.className='toast on '+kind;clearTimeout(t._h);t._h=setTimeout(()=>t.className='toast '+kind,2600);}
+const nf = (n)=>new Intl.NumberFormat('ar-MA').format(n||0);
+function fp(){let v=localStorage.getItem('nq_fp');if(!v){v=[navigator.userAgent,screen.width+'x'+screen.height,navigator.language,Date.now().toString(36),Math.random().toString(36).slice(2,8)].join('|');v=btoa(unescape(encodeURIComponent(v))).slice(0,64);localStorage.setItem('nq_fp',v);}return v;}
+
+let auth=null, fb=null;
+async function loadCfg(){
+  const r = await fetch('/api/config'); S.cfg = await r.json(); S.settings = S.cfg.settings;
+  document.title = (S.settings?.siteName||'نُقطة')+' — دير المهمة، جمع النقاط، خوذ جواهر';
+}
+async function initFirebase(){
+  if(!S.cfg?.web) throw new Error('no_web_config');
+  const [{initializeApp},{getAuth,onAuthStateChanged,GoogleAuthProvider,signInWithPopup,signInWithRedirect,getRedirectResult,signOut,setPersistence,browserLocalPersistence}] = await Promise.all([
+    import('https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js'),
+    import('https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js')
+  ]);
+  const app = initializeApp(S.cfg.web); auth = getAuth(app);
+  await setPersistence(auth, browserLocalPersistence).catch(()=>{});
+  try{ await getRedirectResult(auth); }catch(e){}
+  window.__fb = {GoogleAuthProvider,signInWithPopup,signInWithRedirect,onAuthStateChanged,signOut};
+  return app;
+}
+async function api(path,opts={}){
+  const h = Object.assign({'content-type':'application/json'},opts.headers||{});
+  if(auth?.currentUser){ try{ h.authorization='Bearer '+await auth.currentUser.getIdToken(); }catch(e){} }
+  const r = await fetch('/api'+path,{...opts,headers:h});
+  let j={}; try{ j=await r.json(); }catch(e){}
+  if(!r.ok && !j.error) j.error='http_'+r.status;
+  return j;
+}
+
+/* ---------- views ---------- */
+function viewLanding(){
+  const s=S.settings||{};
+  $('#app').innerHTML = `
+  <section class="hero">
+    <span class="badge">🎯 مهام بسيطة · نقاط حقيقية</span>
+    <h1>دير المهمة، جمع النقاط،<br>وحوّلهم <span style="color:var(--gold)">جواهر فري فاير</span></h1>
+    <p class="lead">سجّل بغوغل فثانية، كمّل مهام قصيرة (قراية، أسئلة، استطلاعات)، وجمع نقاط. ملي توصل للحد الأدنى، طلب الاستبدال كيتراجع وكيوصل للـUID ديالك.</p>
+    <button class="btn btn-google" id="gbtn">
+      <svg viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.6l6.7-6.7C35.6 2.5 30.2 0 24 0 14.6 0 6.4 5.4 2.5 13.2l7.8 6.1C12.2 13.2 17.6 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-2.8-.4-4.1H24v8.4h12.5c-.3 2.1-1.6 5.2-4.6 7.3l7.6 5.9c4.5-4.2 6.6-10.3 6.6-17.5z"/><path fill="#FBBC05" d="M10.3 28.7c-.5-1.5-.8-3-.8-4.7s.3-3.2.8-4.7l-7.8-6.1C.9 16.3 0 20 0 24s.9 7.7 2.5 10.8l7.8-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.8-5.8l-7.6-5.9c-2.1 1.4-4.9 2.4-8.2 2.4-6.4 0-11.8-3.7-13.7-8.8l-7.8 6.1C6.4 42.6 14.6 48 24 48z"/></svg>
+      سجّل الدخول بغوغل
+    </button>
+    <div class="steps">
+      <div class="step"><span class="n">1</span><div><b>سجّل بغوغل</b><span>حساب واحد لكل شخص. بلا كلمة سر جديدة.</span></div></div>
+      <div class="step"><span class="n">2</span><div><b>كمّل المهام</b><span>قراية + أسئلة، مهام يومية، واستطلاعات من الشركات.</span></div></div>
+      <div class="step"><span class="n">3</span><div><b>حوّل النقاط</b><span>${nf(s.minRedeemPoints||1200)} نقطة = ${(s.packages?.[0]?.diamonds)||100} جوهرة. كتدخل الـUID ديالك وكيتصرف الطلب.</span></div></div>
+    </div>
+    <div class="card">
+      <b style="font-size:15px">كيفاش كتتحسب النقاط</b>
+      <p class="mut" style="margin:8px 0 0">${nf(s.pointsPerUsd||1000)} نقطة = 1 دولار من الأرباح. كل جوهرة كتكلّف ${nf(Math.ceil((s.usdPerDiamond||0.012)*(s.pointsPerUsd||1000)))} نقطة. المهام الداخلية عندها سقف ${nf(s.dailyInternalCap||300)} نقطة فالنهار، والمهام من الشركات سقف ${nf(s.dailyOfferCap||5000)} نقطة فالنهار.</p>
+      <p class="mut" style="margin:10px 0 0">${esc(s.payoutNote||'')}</p>
+    </div>
+    <div class="foot">نُقطة © 2026 · <a href="#/rules">القواعد</a></div>`;
+  $('#gbtn').onclick = googleSignIn;
+}
+async function googleSignIn(){
+  try{
+    const {GoogleAuthProvider,signInWithPopup} = window.__fb;
+    const p = new GoogleAuthProvider(); p.setCustomParameters({prompt:'select_account'});
+    await signInWithPopup(auth,p);
+  }catch(e){
+    if(String(e.code||'').includes('popup')){ try{ await window.__fb.signInWithRedirect(auth,new GoogleAuthProvider()); }catch(e2){ toast('ما قدرناش نسجلو الدخول','err'); } }
+    else if(!String(e.code||'').includes('canceled')) toast('ما قدرناش نسجلو الدخول','err');
+  }
+}
+
+function viewHome(){
+  const s=S.settings||{}, u=S.user||{}, pkg=s.packages?.[0]||{diamonds:100,points:1200};
+  const pts=u.points||0, pct=Math.min(100,Math.round(pts/pkg.points*100));
+  $('#app').innerHTML=`
+  <h1 style="font-size:22px;margin-top:20px">أهلا ${esc((u.name||'').split(' ')[0]||'بيك')} 👋</h1>
+  <div class="card" style="margin-top:6px">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end">
+      <div><div class="mut">رصيدك</div><div style="font-size:32px;font-weight:800;color:var(--gold);line-height:1.2">${nf(pts)}</div></div>
+      <div style="text-align:left"><div class="mut">يعادل</div><div style="font-weight:700">${(pts/(s.pointsPerUsd||1000)).toFixed(2)} $</div></div>
+    </div>
+    <div class="progress"><i style="width:${pct}%"></i></div>
+    <div class="mut">${pts>=pkg.points? 'وصلت للحد الأدنى — يمكن تطلب السحب':'باقي '+nf(pkg.points-pts)+' نقطة على '+pkg.diamonds+' جوهرة'}</div>
+    <div style="display:flex;gap:10px;margin-top:14px">
+      <button class="btn btn-primary" id="goTasks">دير مهمة</button>
+      <button class="btn btn-ghost" id="goBonus">بونص يومي</button>
+    </div>
+  </div>
+  <div class="stat-grid">
+    <div class="stat"><div class="k">مجموع النقاط</div><div class="v">${nf(u.lifetimePoints||0)}</div></div>
+    <div class="stat"><div class="k">كود الدعوة</div><div class="v" style="font-size:17px;letter-spacing:1px">${esc(u.refCode||'—')}</div></div>
+  </div>
+  <h2>كيفاش كتخدم</h2>
+  <div class="card"><p class="mut" style="margin:0">كل مهمة داخلية كتعطيك نقاط بعد ما تقرا وتجاوب على الأسئلة. المهام من الشركات (استطلاعات) كتزيد نقاط ملي كتأكد الشركة أنك كملتي. ${esc(s.payoutNote||'')}</p></div>
+  <div class="foot">نُقطة © 2026 · <a href="#/rules">القواعد</a></div>`;
+  $('#goTasks').onclick=()=>go('tasks'); $('#goBonus').onclick=dailyBonus;
+}
+async function dailyBonus(){
+  const r = await api('/daily',{method:'POST'});
+  if(r.ok){ S.user.points=r.points; toast('+20 نقطة، تباع','ok'); render(); } else toast(r.error==='already_claimed'?'خذيت البونص اليوم':'ما قدرناش','err');
+}
+
+function viewTasks(){
+  $('#app').innerHTML=`<h1 style="font-size:22px;margin-top:20px">المهام</h1>
+  <p class="lead" style="margin-bottom:14px">كل مهمة كتعطيك نقاط ملي تكملها. المهام الداخلية كتعطيك لحد ${nf(S.settings?.dailyInternalCap||300)} نقطة فالنهار.</p>
+  <div id="taskList"><div class="skel"></div><div class="skel" style="margin-top:10px"></div></div>
+  <h2>مهام من الشركات</h2>
+  <div class="card"><p class="mut" style="margin:0 0 10px">الاستطلاعات والمهام اللي كتدفع عليها الشركات (CPX Research، BitLabs…) كتزاد هنا ملي كيتفعل الاتفاق مع الشركة. حتى دابا ما مفعّلاش، والنقاط اللي كتاخد من الشركات كتزيد تلقائياً ملي كتأكد الشركة أنك كملتي المهمة.</p>
+  <div id="owList"></div></div>
+  <div class="foot"><a href="#/rules">القواعد</a></div>`;
+  loadTasks();
+}
+async function loadTasks(){
+  const r = await api('/tasks');
+  const box=$('#taskList'); if(!box) return;
+  if(!r.tasks){ box.innerHTML='<div class="card mut">ما قدرناش نقراو المهام.</div>'; return; }
+  if(!r.tasks.length){ box.innerHTML='<div class="card mut">ما كاين حتى مهمة دابا.</div>'; }
+  else box.innerHTML = r.tasks.map(t=>`
+    <div class="task ${t.done?'done':''}">
+      <div class="tt"><b>${esc(t.title)}</b><span>${t.done?'كملتها':'~'+t.minSeconds+' ثانية'}</span></div>
+      <div class="pts">+${nf(t.points)}</div>
+      <button class="go" data-id="${esc(t.id)}" ${t.done?'disabled':''}>${t.done?'✓':'بدا'}</button>
+    </div>`).join('');
+  box.querySelectorAll('.go').forEach(b=>b.onclick=()=>openTask(b.dataset.id));
+  const ow = S.settings?.offerwalls||{};
+  const on = Object.entries(ow).filter(([,v])=>v.enabled);
+  const ows=$('#owList');
+  if(ows) ows.innerHTML = on.length ? on.map(([k,v])=>`<div class="row"><span class="l">${esc(k.toUpperCase())}</span><span class="tag s">مفعّل</span></div>`).join('') : '<div class="mut">مازال ما مفعّلة حتى شبكة.</div>';
+}
+let curTask=null, ans=[], tick=null;
+async function openTask(id){
+  const r = await api('/tasks/start',{method:'POST',body:JSON.stringify({taskId:id})});
+  if(r.error){ toast(r.error==='already_done'?'كملتي هاد المهمة':'ما قدرناش نبداو','err'); return; }
+  curTask=r; ans=new Array(r.task.questions.length).fill(null);
+  const sh=$('#sheet');
+  $('#sheetIn').innerHTML=`
+    <div class="sheet-head"><b>${esc(r.task.title)}</b><button class="x" id="cls">✕</button></div>
+    <div class="timer"><span id="cd">…</span><span>+${nf(r.task.points)} نقطة</span></div>
+    <p style="font-size:15px;line-height:1.95;margin:0 0 6px">${esc(r.task.body)}</p>
+    <div id="qs">${r.task.questions.map((q,i)=>`<div class="q"><b>${i+1}. ${esc(q.q)}</b>${q.options.map((o,j)=>`<div class="opt" data-q="${i}" data-o="${j}"><i></i><span>${esc(o)}</span></div>`).join('')}</div>`).join('')}</div>
+    <button class="btn btn-primary" id="sub" disabled>تأكيد وإلا خد النقاط</button>`;
+  sh.classList.add('on');
+  $('#cls').onclick=closeSheet;
+  $('#qs').querySelectorAll('.opt').forEach(o=>o.onclick=()=>{
+    const qi=+o.dataset.q; ans[qi]=+o.dataset.o;
+    o.parentElement.querySelectorAll('.opt').forEach(x=>x.classList.remove('sel')); o.classList.add('sel');
+    $('#sub').disabled = ans.some(a=>a===null);
+  });
+  const end = r.ts + r.task.minSeconds*1000;
+  clearInterval(tick);
+  tick=setInterval(()=>{
+    const left=Math.max(0,Math.ceil((end-Date.now())/1000));
+    const cd=$('#cd'); if(!cd){clearInterval(tick);return;}
+    cd.textContent = left>0 ? 'باقي '+left+' ثانية' : 'قدرت تجاوب دابا';
+    if(left<=0) clearInterval(tick);
+  },500);
+  $('#sub').onclick=async()=>{
+    const btn=$('#sub'); btn.disabled=true; btn.textContent='كنتحقق…';
+    const rr = await api('/tasks/complete',{method:'POST',body:JSON.stringify({taskId:id,ts:r.ts,token:r.token,answers:ans})});
+    if(rr.ok){ S.user.points=rr.points; toast('+'+nf(curTask.task.points)+' نقطة 🎉','ok'); closeSheet(); render(); }
+    else{ btn.disabled=false; btn.textContent='تأكيد وإلا خد النقاط';
+      toast(rr.error==='wrong_answer'?'جواب ماشي صحيح، عاود جرب':rr.error==='too_fast'?'خاصك تقرا شوية قبل':'ما قدرناش','err'); }
+  };
+}
+function closeSheet(){ $('#sheet').classList.remove('on'); clearInterval(tick); }
+
+function viewRedeem(){
+  const s=S.settings||{}, u=S.user||{};
+  $('#app').innerHTML=`<h1 style="font-size:22px;margin-top:20px">السحب</h1>
+  <p class="lead">${esc(s.payoutNote||'')}</p>
+  ${!s.redeemOpen?`<div class="card" style="border-color:rgba(255,176,32,.35);background:rgba(255,176,32,.07)"><b style="color:var(--gold)">السحب مازال مسدود</b><p class="mut" style="margin:6px 0 0">النقاط كتتجمع وكتتسجل نورمال. السحب كيتفتح ملي كتوصل أول دفعة من شركات المهام. حتى داكشي، النقاط ديالك محفوظة.</p></div>`:''}
+  <h2>اختار الباك</h2>
+  <div id="packs">${(s.packages||[]).map((p,i)=>`<div class="pk ${i===0?'sel':''}" data-id="${p.id}" data-pts="${p.points}"><div class="d">${p.diamonds} جوهرة</div><div class="p">${nf(p.points)} نقطة</div></div>`).join('')}</div>
+  <div class="card">
+    <label class="f">UID فري فاير</label>
+    <input class="i" id="ffUid" inputmode="numeric" placeholder="مثال: 123456789">
+    <label class="f">الاسم فاللعبة (Nickname)</label>
+    <input class="i" id="ffNick" placeholder="مثال: SimoFF">
+    <div class="mut" style="margin:10px 0 0">تحقق من الـUID قبل ما تصيفط: الجواهر كيمشيو مباشرة للـUID، وإلا كان غالط ما كنقدروش نرجعوهم.</div>
+    <button class="btn btn-primary" id="doRedeem" style="margin-top:14px">صيفط طلب السحب</button>
+  </div>
+  <div class="foot"><a href="#/rules">القواعد</a></div>`;
+  let sel=(s.packages||[])[0]?.id;
+  $('#packs').querySelectorAll('.pk').forEach(p=>p.onclick=()=>{ $('#packs').querySelectorAll('.pk').forEach(x=>x.classList.remove('sel')); p.classList.add('sel'); sel=p.dataset.id; });
+  $('#doRedeem').onclick=async()=>{
+    const b=$('#doRedeem'); b.disabled=true; b.textContent='كنصيفط…';
+    const r=await api('/redeem',{method:'POST',body:JSON.stringify({packageId:sel,ffUid:$('#ffUid').value.trim(),ffNick:$('#ffNick').value.trim()})});
+    b.disabled=false; b.textContent='صيفط طلب السحب';
+    if(r.ok){ toast('تصيفط الطلب، غادي يتراجع','ok'); S.user.points-= (s.packages.find(p=>p.id===sel)?.points||0); go('me'); }
+    else toast(({redeem_closed:'السحب مازال مسدود',not_enough_points:'ما عندكش نقاط كافيين',bad_ff_uid:'الـUID ماشي صحيح',bad_ff_nick:'كتب الاسم فاللعبة',too_many_pending:'عندك طلبات كثيرة'})[r.error]||'ما قدرناش','err');
+  };
+}
+
+async function viewMe(){
+  $('#app').innerHTML=`<h1 style="font-size:22px;margin-top:20px">حسابي</h1><div id="meBox"><div class="skel"></div></div>`;
+  const r = await api('/history');
+  const u=S.user||{};
+  $('#meBox').innerHTML=`
+  <div class="card">
+    <div class="row"><span class="l">الاسم</span><span class="r">${esc(u.name||'—')}</span></div>
+    <div class="row"><span class="l">الإيميل</span><span class="r">${esc(u.email||'—')}</span></div>
+    <div class="row"><span class="l">النقاط</span><span class="r" style="color:var(--gold);font-weight:700">${nf(u.points||0)}</span></div>
+    <div class="row"><span class="l">كود الدعوة</span><span class="r">${esc(u.refCode||'—')}</span></div>
+  </div>
+  <h2>طلبات السحب</h2>
+  <div class="card">${(r.redemptions||[]).length?r.redemptions.map(x=>`<div class="row"><span class="l">${x.diamonds} جوهرة</span><span class="tag ${x.status==='paid'?'s':x.status==='rejected'?'r':'p'}">${x.status==='paid'?'توصل':x.status==='rejected'?'مرفوض':'فالانتظار'}</span></div>`).join(''):'<div class="mut">ما عندك حتى طلب.</div>'}</div>
+  <h2>المهام المكملة</h2>
+  <div class="card">${(r.completions||[]).length?r.completions.map(x=>`<div class="row"><span class="l">${esc(x.taskId)}</span><span class="r">+${nf(x.points)}</span></div>`).join(''):'<div class="mut">مازال.</div>'}</div>
+  <button class="btn btn-ghost" id="out" style="margin-top:18px">خروج</button>
+  ${S.isAdmin?'<button class="btn btn-primary" id="adm" style="margin-top:10px">لوحة الأدمن</button>':''}
+  <div class="foot"><a href="#/rules">القواعد</a></div>`;
+  $('#out').onclick=async()=>{ await window.__fb.signOut(auth); location.reload(); };
+  if(S.isAdmin) $('#adm').onclick=()=>go('admin');
+}
+
+function viewRules(){
+  const s=S.settings||{};
+  $('#app').innerHTML=`<h1 style="font-size:22px;margin-top:20px">القواعد</h1>
+  <div class="card"><b>كيفاش كتتحسب النقاط</b>
+  <p class="mut" style="margin:8px 0 0">${nf(s.pointsPerUsd||1000)} نقطة = 1 دولار من الأرباح اللي كتدفعها شركات المهام.<br>${nf(Math.ceil((s.usdPerDiamond||0.012)*(s.pointsPerUsd||1000)))} نقطة = جوهرة وحدة.<br>الباك الأدنى: ${(s.packages||[])[0]?.diamonds||100} جوهرة = ${nf((s.packages||[])[0]?.points||1200)} نقطة.</p></div>
+  <div class="card" style="margin-top:10px"><b>متى كيتدفع</b><p class="mut" style="margin:8px 0 0">${esc(s.payoutNote||'')}<br>السحب كيتفتح ملي كتوصل أول دفعة من الشركات. قبل داكشي النقاط كتتجمع وكتتسجل فالحساب ديالك.</p></div>
+  <div class="card" style="margin-top:10px"><b>السقوف</b><p class="mut" style="margin:8px 0 0">المهام الداخلية: ${nf(s.dailyInternalCap||300)} نقطة فالنهار.<br>مهام الشركات: ${nf(s.dailyOfferCap||5000)} نقطة فالنهار.<br>كل مهمة داخلية كتتحسب مرة وحدة.</p></div>
+  <div class="card" style="margin-top:10px"><b>ممنوع</b><p class="mut" style="margin:8px 0 0">حساب أكثر من واحد لنفس الشخص · استعمال VPN أو برامج غش فالمهام · أي محاولة تلاعب بالنقاط.<br>أي حساب كيتوقف، والنقاط كتتحيد.</p></div>
+  <div class="foot"><a href="#/">رجوع</a></div>`;
+}
+
+/* ---------- admin ---------- */
+async function viewAdmin(){
+  $('#app').innerHTML=`<h1 style="font-size:22px;margin-top:20px">لوحة الأدمن</h1><div id="admBox"><div class="skel"></div></div>`;
+  const o = await api('/admin/overview');
+  if(o.error){ $('#admBox').innerHTML='<div class="card mut">ماشي مسموح.</div>'; return; }
+  const reds = await api('/admin/redemptions?status=pending');
+  const s=o.settings||{};
+  $('#admBox').innerHTML=`
+  <div class="stat-grid">
+    <div class="stat"><div class="k">المستخدمين</div><div class="v">${nf(o.usersCount)}</div></div>
+    <div class="stat"><div class="k">نقاط مصروفة</div><div class="v">${nf(o.pointsIssued)}</div></div>
+    <div class="stat"><div class="k">دخل الشركات ($)</div><div class="v">${o.usdIn}</div></div>
+    <div class="stat"><div class="k">طلبات فالانتظار</div><div class="v">${nf(o.pendingRedemptions)}</div></div>
+  </div>
+  <h2>طلبات السحب</h2>
+  <div class="card">${(reds.items||[]).length?reds.items.map(x=>`<div class="row"><div><div class="l">${x.diamonds} جوهرة · ${esc(x.ffNick)}</div><div class="mut">UID ${esc(x.ffUid)} · ${esc(x.email)}</div></div><div style="display:flex;gap:6px"><button class="go" data-ok="${x.id}">قبول</button><button class="go" data-no="${x.id}">رفض</button></div></div>`).join(''):'<div class="mut">ما كاين حتى طلب.</div>'}</div>
+  <h2>إعدادات</h2>
+  <div class="card">
+    <div class="row"><span class="l">السحب مفتوح</span><button class="go" id="tog">${s.redeemOpen?'نعم':'لا'}</button></div>
+    <div class="row"><span class="l">سقف المهام الداخلية/نهار</span><span class="r">${nf(s.dailyInternalCap)}</span></div>
+    <div class="row"><span class="l">سقف مهام الشركات/نهار</span><span class="r">${nf(s.dailyOfferCap)}</span></div>
+  </div>
+  <div class="foot"><a href="#/me">رجوع</a></div>`;
+  $('#admBox').querySelectorAll('[data-ok]').forEach(b=>b.onclick=async()=>{ const r=await api('/admin/redemption',{method:'POST',body:JSON.stringify({id:b.dataset.ok,action:'approve'})}); toast(r.ok?'تقبل الطلب':'خطأ',r.ok?'ok':'err'); viewAdmin(); });
+  $('#admBox').querySelectorAll('[data-no]').forEach(b=>b.onclick=async()=>{ const r=await api('/admin/redemption',{method:'POST',body:JSON.stringify({id:b.dataset.no,action:'reject',note:'رفض من الأدمن'})}); toast(r.ok?'ترفض ورجعو النقاط':'خطأ',r.ok?'ok':'err'); viewAdmin(); });
+  $('#tog').onclick=async()=>{ const r=await api('/admin/settings',{method:'POST',body:JSON.stringify({patch:{redeemOpen:!s.redeemOpen}})}); toast(r.ok?'تبدل':'خطأ',r.ok?'ok':'err'); viewAdmin(); };
+}
+
+/* ---------- router ---------- */
+function go(t){ S.tab=t; render(); }
+function render(){
+  document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on',b.dataset.t===S.tab));
+  if(!S.user){ viewLanding(); $('#tabs').classList.add('hidden'); $('#ptsPill').classList.add('hidden'); return; }
+  $('#tabs').classList.remove('hidden'); $('#ptsPill').classList.remove('hidden');
+  $('#ptsVal').textContent = nf(S.user.points||0);
+  if(location.hash==='#/rules'){ viewRules(); return; }
+  if(S.tab==='home') viewHome();
+  else if(S.tab==='tasks') viewTasks();
+  else if(S.tab==='redeem') viewRedeem();
+  else if(S.tab==='me') viewMe();
+  else if(S.tab==='admin') viewAdmin();
+}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>go(b.dataset.t));
+window.addEventListener('hashchange',()=>{ if(location.hash==='#/rules'){ render(); } });
+
+async function boot(){
+  try{
+    await loadCfg();
+    await initFirebase();
+    window.__fb.onAuthStateChanged(auth, async (user)=>{
+      if(!user){ S.user=null; render(); return; }
+      const r = await api('/session',{method:'POST',body:JSON.stringify({fp:fp()})});
+      if(r.user){ S.user=r.user; S.isAdmin=!!r.isAdmin; if(r.settings) S.settings=r.settings; render(); }
+      else { S.user=null; render(); toast('ما قدرناش نقراو الحساب','err'); }
+    });
+  }catch(e){ console.error(e); $('#app').innerHTML='<div class="card" style="margin-top:20px"><b>الموقع مازال كيتركب</b><p class="mut">ما قدرناش نوصلو للسيرفر. عاود جرب من بعد شوية.</p></div>'; }
+}
+boot();
+</script>
+</body>
+</html>
