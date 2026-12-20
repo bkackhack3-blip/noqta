@@ -130,37 +130,86 @@ function startToken(uid, taskId, ts) {
 }
 
 /* ---------- postback handling ---------- */
+const md5 = (v) => crypto.createHash('md5').update(String(v)).digest('hex');
+
+async function creditOffer(res, s, network, txid, uid, amountUsd, status, raw) {
+  if (!uid) return json(res, 400, { ok: false, error: 'missing_user' });
+  const userRef = db().collection('users').doc(uid);
+  const userSnap = await userRef.get();
+  if (!userSnap.exists) return json(res, 404, { ok: false, error: 'unknown_user' });
+  const rawStr = JSON.stringify(raw || {}).slice(0, 2000);
+
+  // status 2 = the network reversed / charged back a completion
+  if (String(status) === '2') {
+    const revRef = db().collection('postbacks').doc(`${network}_${txid}_2`);
+    if ((await revRef.get()).exists) return json(res, 200, { ok: true, duplicate: true });
+    const creditSnap = await db().collection('postbacks').doc(`${network}_${txid}_1`).get();
+    if (!creditSnap.exists) {
+      await revRef.set({ network, txid, uid, status: 'reversed_unmatched', points: 0, raw: rawStr, createdAt: admin.firestore.FieldValue.serverTimestamp() });
+      return json(res, 200, { ok: true, ignored: true });
+    }
+    const pts = Number(creditSnap.data().points || 0);
+    await db().runTransaction(async (tx) => {
+      const fresh = await tx.get(userRef);
+      if (!fresh.exists) return;
+      const u = fresh.data();
+      tx.set(revRef, { network, txid, uid, status: 'reversed', points: pts, raw: rawStr, createdAt: admin.firestore.FieldValue.serverTimestamp() });
+      tx.update(userRef, {
+        points: Math.max(0, (u.points || 0) - pts),
+        lifetimePoints: Math.max(0, (u.lifetimePoints || 0) - pts),
+        reversedPoints: (u.reversedPoints || 0) + pts
+      });
+    });
+    return json(res, 200, { ok: true, reversed: true, points: -pts });
+  }
+
+  if (!(amountUsd > 0)) return json(res, 400, { ok: false, error: 'missing_amount' });
+  if (amountUsd > s.maxTxUsd) return json(res, 400, { ok: false, error: 'tx_too_big' });
+  const txRef = db().collection('postbacks').doc(`${network}_${txid}_1`);
+  if ((await txRef.get()).exists) return json(res, 200, { ok: true, duplicate: true });
+  const u = userSnap.data();
+  if (u.status !== 'active') return json(res, 403, { ok: false, error: 'suspended' });
+  const daily = rollDaily(u);
+  if (daily.offer + amountUsd * s.pointsPerUsd > s.dailyOfferCap) return json(res, 429, { ok: false, error: 'daily_cap' });
+  const pts = Math.round(amountUsd * s.pointsPerUsd);
+  await db().runTransaction(async (tx) => {
+    const fresh = await tx.get(userRef);
+    const fu = fresh.data();
+    const d = rollDaily(fu);
+    tx.set(txRef, { network, txid, uid, amountUsd, points: pts, status: 'credited', raw: rawStr, createdAt: admin.firestore.FieldValue.serverTimestamp() });
+    tx.update(userRef, { points: (fu.points || 0) + pts, lifetimePoints: (fu.lifetimePoints || 0) + pts, daily: { ...d, offer: d.offer + pts } });
+  });
+  return json(res, 200, { ok: true, points: pts });
+}
+
 async function handlePostback(req, res, network, body, query) {
   const s = await getSettings();
   const cfg = s.offerwalls?.[network];
   if (!cfg || !cfg.enabled || !cfg.secret) return json(res, 503, { ok: false, error: 'network_not_configured' });
-  const txid = String(body.txid || body.trans_id || query.txid || '');
-  const uid = String(body.uid || body.user_id || query.uid || '');
-  const amount = Number(body.amount || body.payout || query.amount || 0); // USD
-  const sig = String(body.sig || body.signature || query.sig || '');
+  const p = { ...(query || {}), ...(body || {}) };
+  const txid = String(p.trans_id || p.txid || '');
+  const uid = String(p.user_id || p.uid || '');
+
+  // CPX Research native postback:
+  // status=1 completed, status=2 reversed, hash = md5(trans_id + '-' + secure_hash)
+  if (network === 'cpx' && p.hash && txid) {
+    const got = String(p.hash).toLowerCase();
+    const okHash = got === md5(`${txid}-${cfg.secret}`) || got === md5(`${txid}${cfg.secret}`);
+    if (!okHash) return json(res, 401, { ok: false, error: 'bad_hash' });
+    const usd = Number(p.amount_usd || p.amount_local || 0);
+    return creditOffer(res, s, network, txid, uid, usd, String(p.status || '1'), p);
+  }
+
+  // generic signed postback (manual test / other networks):
+  // sig = HMAC_SHA256(secret, "network|txid|uid|amount")
+  const amount = Number(p.amount || p.payout || 0);
+  const sig = String(p.sig || p.signature || '');
   if (!txid || !uid || !(amount > 0)) return json(res, 400, { ok: false, error: 'missing_params' });
   const expect = hmac(cfg.secret, `${network}|${txid}|${uid}|${amount}`);
   if (sig.length !== expect.length || !crypto.timingSafeEqual(Buffer.from(sig), Buffer.from(expect))) {
     return json(res, 401, { ok: false, error: 'bad_signature' });
   }
-  if (amount > s.maxTxUsd) return json(res, 400, { ok: false, error: 'tx_too_big' });
-  const txRef = db().collection('postbacks').doc(`${network}_${txid}`);
-  if ((await txRef.get()).exists) return json(res, 200, { ok: true, duplicate: true });
-  const userRef = db().collection('users').doc(uid);
-  const userSnap = await userRef.get();
-  if (!userSnap.exists) return json(res, 404, { ok: false, error: 'unknown_user' });
-  const u = userSnap.data();
-  if (u.status !== 'active') return json(res, 403, { ok: false, error: 'suspended' });
-  const daily = rollDaily(u);
-  if (daily.offer + amount * s.pointsPerUsd > s.dailyOfferCap) return json(res, 429, { ok: false, error: 'daily_cap' });
-  const pts = Math.round(amount * s.pointsPerUsd);
-  await db().runTransaction(async (tx) => {
-    const fresh = await tx.get(userRef);
-    const fu = fresh.data();
-    tx.set(txRef, { network, txid, uid, amountUsd: amount, points: pts, status: 'credited', raw: JSON.stringify(body).slice(0, 2000), createdAt: admin.firestore.FieldValue.serverTimestamp() });
-    tx.update(userRef, { points: (fu.points || 0) + pts, lifetimePoints: (fu.lifetimePoints || 0) + pts, daily: { ...daily, offer: daily.offer + pts } });
-  });
-  return json(res, 200, { ok: true, points: pts });
+  return creditOffer(res, s, network, txid, uid, amount, '1', p);
 }
 
 /* ---------- router ---------- */
@@ -190,7 +239,24 @@ export default async function handler(req, res) {
     const isAdmin = adminEmails().includes(me.email);
     const s = await getSettings();
 
-    if (path === '/session' && method === 'POST') {
+    if (path.startsWith('/wall/') && method === 'GET') {
+    const net = path.split('/')[2];
+    const cfg = s.offerwalls?.[net];
+    if (!cfg || !cfg.enabled || !cfg.appId || !cfg.secret) return json(res, 404, { error: 'network_not_configured' });
+    if (me.doc.status !== 'active') return json(res, 403, { error: 'suspended' });
+    if (net === 'cpx') {
+      const u = new URL('https://offers.cpx-research.com/index.php');
+      u.searchParams.set('app_id', String(cfg.appId));
+      u.searchParams.set('ext_user_id', me.uid);
+      u.searchParams.set('secure_hash', md5(`${me.uid}-${cfg.secret}`));
+      if (me.doc.name) u.searchParams.set('username', String(me.doc.name).slice(0, 40));
+      if (me.email) u.searchParams.set('email', me.email);
+      u.searchParams.set('subid_1', 'noqta');
+      return json(res, 200, { url: u.toString(), network: 'cpx' });
+    }
+    return json(res, 404, { error: 'unsupported_network' });
+  }
+  if (path === '/session' && method === 'POST') {
       const fp = String(body.fp || '').slice(0, 64);
       const ip = (req.headers['x-forwarded-for'] || '').split(',')[0].trim();
       const ipHash = ip ? sha(ip).slice(0, 16) : '';
