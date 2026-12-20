@@ -175,7 +175,7 @@ function viewLanding(){
       <p class="mut" style="margin:8px 0 0">${nf(s.pointsPerUsd||1000)} نقطة = 1 دولار من الأرباح. كل جوهرة كتكلّف ${nf(Math.ceil((s.usdPerDiamond||0.012)*(s.pointsPerUsd||1000)))} نقطة. المهام الداخلية عندها سقف ${nf(s.dailyInternalCap||300)} نقطة فالنهار، والمهام من الشركات سقف ${nf(s.dailyOfferCap||5000)} نقطة فالنهار.</p>
       <p class="mut" style="margin:10px 0 0">${esc(s.payoutNote||'')}</p>
     </div>
-    <div class="foot">نُقطة © 2026 · <a href="#/rules">القواعد</a></div>`;
+    <div class="foot">نُقطة © 2026 · <a href="#/rules">القواعد</a> · <a href="#/privacy">الخصوصية</a></div>`;
   $('#gbtn').onclick = googleSignIn;
 }
 async function googleSignIn(){
@@ -212,7 +212,7 @@ function viewHome(){
   </div>
   <h2>كيفاش كتخدم</h2>
   <div class="card"><p class="mut" style="margin:0">كل مهمة داخلية كتعطيك نقاط بعد ما تقرا وتجاوب على الأسئلة. المهام من الشركات (استطلاعات) كتزيد نقاط ملي كتأكد الشركة أنك كملتي. ${esc(s.payoutNote||'')}</p></div>
-  <div class="foot">نُقطة © 2026 · <a href="#/rules">القواعد</a></div>`;
+  <div class="foot">نُقطة © 2026 · <a href="#/rules">القواعد</a> · <a href="#/privacy">الخصوصية</a></div>`;
   $('#goTasks').onclick=()=>go('tasks'); $('#goBonus').onclick=dailyBonus;
 }
 async function dailyBonus(){
@@ -225,9 +225,9 @@ function viewTasks(){
   <p class="lead" style="margin-bottom:14px">كل مهمة كتعطيك نقاط ملي تكملها. المهام الداخلية كتعطيك لحد ${nf(S.settings?.dailyInternalCap||300)} نقطة فالنهار.</p>
   <div id="taskList"><div class="skel"></div><div class="skel" style="margin-top:10px"></div></div>
   <h2>مهام من الشركات</h2>
-  <div class="card"><p class="mut" style="margin:0 0 10px">الاستطلاعات والمهام اللي كتدفع عليها الشركات (CPX Research، BitLabs…) كتزاد هنا ملي كيتفعل الاتفاق مع الشركة. حتى دابا ما مفعّلاش، والنقاط اللي كتاخد من الشركات كتزيد تلقائياً ملي كتأكد الشركة أنك كملتي المهمة.</p>
+  <div class="card"><p class="mut" style="margin:0 0 10px">الاستطلاعات كتفتح فصفحة الشركة (CPX Research). كمّل الاستطلاع حتى الآخر، ومن بعد ما تأكد الشركة أنك كمّلتي، النقاط كتزيد تلقائياً فحسابك. إلا ما بانتش دغيا، تسنى شي 10 دقايق وعاود حل الصفحة.</p>
   <div id="owList"></div></div>
-  <div class="foot"><a href="#/rules">القواعد</a></div>`;
+  <div class="foot"><a href="#/rules">القواعد</a> · <a href="#/privacy">الخصوصية</a></div>`;
   loadTasks();
 }
 async function loadTasks(){
@@ -245,7 +245,15 @@ async function loadTasks(){
   const ow = S.settings?.offerwalls||{};
   const on = Object.entries(ow).filter(([,v])=>v.enabled);
   const ows=$('#owList');
-  if(ows) ows.innerHTML = on.length ? on.map(([k,v])=>`<div class="row"><span class="l">${esc(k.toUpperCase())}</span><span class="tag s">مفعّل</span></div>`).join('') : '<div class="mut">مازال ما مفعّلة حتى شبكة.</div>';
+  if(ows) ows.innerHTML = on.length ? on.map(([k,v])=>`<button class="btn btn-primary" style="margin-top:8px" data-ow="${esc(k)}">بدا استطلاعات ${esc(k.toUpperCase())}</button>`).join('') : '<div class="mut">مازال ما مفعّلة حتى شبكة.</div>';
+  if(ows) ows.querySelectorAll('[data-ow]').forEach(b=>b.onclick=()=>openWall(b.dataset.ow));
+}
+async function openWall(net){
+  toast('كنحل الاستطلاعات…','ok');
+  const r = await api('/wall/'+net);
+  if(!r || !r.url){ toast('ما قدرناش نحلو الاستطلاعات دابا، عاود جرب من بعد','err'); return; }
+  const w = window.open(r.url,'_blank');
+  if(!w) location.href = r.url;
 }
 let curTask=null, ans=[], tick=null;
 async function openTask(id){
@@ -299,7 +307,7 @@ function viewRedeem(){
     <div class="mut" style="margin:10px 0 0">تحقق من الـUID قبل ما تصيفط: الجواهر كيمشيو مباشرة للـUID، وإلا كان غالط ما كنقدروش نرجعوهم.</div>
     <button class="btn btn-primary" id="doRedeem" style="margin-top:14px">صيفط طلب السحب</button>
   </div>
-  <div class="foot"><a href="#/rules">القواعد</a></div>`;
+  <div class="foot"><a href="#/rules">القواعد</a> · <a href="#/privacy">الخصوصية</a></div>`;
   let sel=(s.packages||[])[0]?.id;
   $('#packs').querySelectorAll('.pk').forEach(p=>p.onclick=()=>{ $('#packs').querySelectorAll('.pk').forEach(x=>x.classList.remove('sel')); p.classList.add('sel'); sel=p.dataset.id; });
   $('#doRedeem').onclick=async()=>{
@@ -328,7 +336,7 @@ async function viewMe(){
   <div class="card">${(r.completions||[]).length?r.completions.map(x=>`<div class="row"><span class="l">${esc(x.taskId)}</span><span class="r">+${nf(x.points)}</span></div>`).join(''):'<div class="mut">مازال.</div>'}</div>
   <button class="btn btn-ghost" id="out" style="margin-top:18px">خروج</button>
   ${S.isAdmin?'<button class="btn btn-primary" id="adm" style="margin-top:10px">لوحة الأدمن</button>':''}
-  <div class="foot"><a href="#/rules">القواعد</a></div>`;
+  <div class="foot"><a href="#/rules">القواعد</a> · <a href="#/privacy">الخصوصية</a></div>`;
   $('#out').onclick=async()=>{ await window.__fb.signOut(auth); location.reload(); };
   if(S.isAdmin) $('#adm').onclick=()=>go('admin');
 }
@@ -342,6 +350,24 @@ function viewRules(){
   <div class="card" style="margin-top:10px"><b>السقوف</b><p class="mut" style="margin:8px 0 0">المهام الداخلية: ${nf(s.dailyInternalCap||300)} نقطة فالنهار.<br>مهام الشركات: ${nf(s.dailyOfferCap||5000)} نقطة فالنهار.<br>كل مهمة داخلية كتتحسب مرة وحدة.</p></div>
   <div class="card" style="margin-top:10px"><b>ممنوع</b><p class="mut" style="margin:8px 0 0">حساب أكثر من واحد لنفس الشخص · استعمال VPN أو برامج غش فالمهام · أي محاولة تلاعب بالنقاط.<br>أي حساب كيتوقف، والنقاط كتتحيد.</p></div>
   <div class="foot"><a href="#/">رجوع</a></div>`;
+}
+
+function viewPrivacy(){
+  const s=S.settings||{};
+  $('#app').innerHTML=`<h1 style="font-size:22px;margin-top:20px">سياسة الخصوصية</h1>
+  <div class="card"><b>شنو كنجمعو</b>
+  <p class="mut" style="margin:8px 0 0">ملي كتسجل بغوغل كنجيبو غير الاسم والإيميل والصورة (إلا كانت). من بعد كنحفظو النقاط والمهام اللي كملتي، ومعرّف الجهاز (بصمة المتصفح) وعنوان IP مشفّر باش نمنعو الحسابات المزورة.</p></div>
+  <div class="card" style="margin-top:10px"><b>الاستطلاعات (CPX Research)</b>
+  <p class="mut" style="margin:8px 0 0">ملي كتحل الاستطلاعات، كتمشي لصفحة CPX Research. هما كيسولو على المعطيات ديالهم (السن، المدينة، الخدمة…) وكتجمعها هي، ماشي حنا. حنا كنعطيوهم غير معرّف مستخدم مجهول (uid) وإلا كان اسمك وإيميلك باش يلقاو ليك استطلاعات مناسبة. الأجوبة ديال الاستطلاعات عندهم، وما كنقراوهاش.</p></div>
+  <div class="card" style="margin-top:10px"><b>مع شكون كنشاركو</b>
+  <p class="mut" style="margin:8px 0 0">غير مع CPX Research كشريك استطلاعات، ومع غوغل باش تسجل الدخول. ما كنبيعوش المعطيات ديالك لحتى حد.</p></div>
+  <div class="card" style="margin-top:10px"><b>حقوقك</b>
+  <p class="mut" style="margin:8px 0 0">تقدر تطلب نسخة من المعطيات ديالك ولا تحيد الحساب كامل، وصيفط لينا على simo22mr@gmail.com. ملي كتحيد الحساب، النقاط والمهام كتمشي معاه.</p></div>
+  <div class="card" style="margin-top:10px"><b>شحال كنحتفظو</b>
+  <p class="mut" style="margin:8px 0 0">المعطيات كتبقى حتى تحيد الحساب. سجلات الاستطلاعات كتبقى باش نقارنو مع الشركة ونمنعو الغش.</p></div>
+  <div class="card" style="margin-top:10px"><b>السن</b>
+  <p class="mut" style="margin:8px 0 0">الموقع للي عندهم 18 عام ولا أكثر. إلا كنت أقل من 18، ما تسجلش.</p></div>
+  <div class="foot"><a href="#/rules">القواعد</a></div>`;
 }
 
 /* ---------- admin ---------- */
@@ -380,6 +406,7 @@ function render(){
   $('#tabs').classList.remove('hidden'); $('#ptsPill').classList.remove('hidden');
   $('#ptsVal').textContent = nf(S.user.points||0);
   if(location.hash==='#/rules'){ viewRules(); return; }
+  if(location.hash==='#/privacy'){ viewPrivacy(); return; }
   if(S.tab==='home') viewHome();
   else if(S.tab==='tasks') viewTasks();
   else if(S.tab==='redeem') viewRedeem();
@@ -387,7 +414,7 @@ function render(){
   else if(S.tab==='admin') viewAdmin();
 }
 document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>go(b.dataset.t));
-window.addEventListener('hashchange',()=>{ if(location.hash==='#/rules'){ render(); } });
+window.addEventListener('hashchange',()=>{ if(location.hash==='#/rules'||location.hash==='#/privacy'){ render(); } });
 
 async function boot(){
   try{
